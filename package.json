@@ -1,0 +1,23 @@
+{
+  "name": "fire-side",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "download:r2": "node scripts/sync-r2.mjs",
+    "cf:login": "wrangler login",
+    "cf:pages:list": "wrangler pages project list",
+    "download:pages": "node scripts/download-pages-site.mjs",
+    "preview:fire": "vite fire-pages-site --port 4174 --open"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0",
+    "wrangler": "^4.79.0"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+.env
+cloudflare-downloads/
+dist/
+fire-pages-site/
+node_modules/.cache/
