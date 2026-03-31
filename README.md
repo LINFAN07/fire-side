@@ -2,6 +2,8 @@
 
 本機 Vite 靜態站與工具腳本（R2 下載、Pages 鏡射等）。
 
+**GitHub 倉庫：** [https://github.com/LINFAN07/fire-side](https://github.com/LINFAN07/fire-side)（分支 `main` 已與本機同步）
+
 ## 本機開發
 
 ```bash
@@ -11,43 +13,12 @@ npm run dev
 
 建置 producción 輸出目錄為 `dist/`。
 
-## 上傳到 GitHub
+## GitHub → Cloudflare Pages（聯動步驟）
 
-本機已完成 `git init` 與第一次 commit（分支 `main`）。請擇一：
-
-### 方式 A：網頁建立空 repo 後 push
-
-1. 開 [github.com/new](https://github.com/new)，Repository name 例如 `fire-side`，**不要**勾選 *Add a README*。
-2. 在本機專案根目錄執行（將 `你的帳號` 改成你的 GitHub 使用者名稱）：
-
-```powershell
-cd "c:\Users\qwert\Downloads\FIRE side"
-git remote add origin https://github.com/你的帳號/fire-side.git
-git push -u origin main
-```
-
-若要求驗證，請使用 **Personal Access Token**（或 GitHub 建議的登入方式）作為密碼。
-
-### 方式 B：GitHub CLI
-
-```powershell
-cd "c:\Users\qwert\Downloads\FIRE side"
-gh auth login
-gh repo create fire-side --public --source=. --remote=origin --push
-```
-
-（若 `remote origin` 已存在，請改用 `git remote set-url origin ...` 再 `git push -u origin main`。）
-
-> 建議在本 repo 設定與 GitHub 一致的身分：`git config user.name "你的名字"`、`git config user.email "你的 GitHub 信箱"`。
-
----
-
-## GitHub → Cloudflare Pages
-
-1. 確認程式已 **push 到 GitHub**。
-2. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
-3. 授權並選取此 repository 與要部署的分支（例如 `main`）。
-4. **Build 設定**建議如下：
+1. 開 [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
+2. 若尚未連過 GitHub：選 **GitHub** → 授權 **Cloudflare** 存取你的 GitHub 帳號（建議只授權 `LINFAN07/fire-side` 或所需 repo）。
+3. 選取 **Repository**：`LINFAN07/fire-side`，**Production branch**：`main`。
+4. **Configure build**（建議值如下）：
 
    | 設定 | 值 |
    |------|-----|
